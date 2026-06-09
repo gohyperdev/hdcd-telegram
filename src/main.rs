@@ -191,10 +191,20 @@ async fn run_standalone_mode() -> Result<()> {
     std::fs::create_dir_all(&inbox_dir)?;
 
     // Check whisper/ffmpeg availability for voice transcription.
-    let transcribe_support = transcribe::check_transcribe_support();
-    let transcribe_config = transcribe::TranscribeConfig::from_env();
+    let mut transcribe_config = transcribe::TranscribeConfig::from_env();
+    let transcribe_support = transcribe::check_transcribe_support(&transcribe_config);
     if transcribe_support.available {
-        info!(model = %transcribe_config.model, language = ?transcribe_config.language, echo = transcribe_config.echo_transcript, "transcription config");
+        // Pin the actual invocation to the resolved absolute paths the support
+        // check found, so check-and-exec provably use the same binaries instead
+        // of re-resolving the bare name via PATH at exec time (TOCTOU / PATH
+        // drift). If a path didn't resolve, keep the configured name.
+        if let Some(ref whisper) = transcribe_support.whisper_path {
+            transcribe_config.whisper_bin = whisper.clone();
+        }
+        if let Some(ref ffmpeg) = transcribe_support.ffmpeg_path {
+            transcribe_config.ffmpeg_bin = ffmpeg.clone();
+        }
+        info!(model = %transcribe_config.model, language = ?transcribe_config.language, echo = transcribe_config.echo_transcript, whisper = %transcribe_config.whisper_bin, ffmpeg = %transcribe_config.ffmpeg_bin, "transcription config");
     }
 
     let bot_api = Arc::new(api::BotApi::new(&token));
