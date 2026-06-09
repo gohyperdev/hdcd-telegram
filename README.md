@@ -412,6 +412,8 @@ If whisper or ffmpeg are not installed, voice messages are forwarded as `"(voice
 | `TELEGRAM_STATE_DIR` | `~/.claude/channels/telegram` | State directory (access.json, inbox, pairing codes) |
 | `WHISPER_MODEL` | `small` | Whisper model size (`tiny`, `base`, `small`, `medium`, `large`) |
 | `WHISPER_LANGUAGE` | auto-detect | Language hint (`Polish`, `English`, etc.) |
+| `WHISPER_BIN` | `whisper` | Whisper executable — bare name in `PATH` or an explicit path. Point it at whisper.cpp, faster-whisper, a venv binary, etc. without recompiling. |
+| `FFMPEG_BIN` | `ffmpeg` | ffmpeg executable — bare name in `PATH` or an explicit path. Useful for non-standard installs (Homebrew vs system, NAS, etc.) without recompiling. |
 | `HDCD_ECHO_TRANSCRIPT` | `true` | Send transcript back for user confirmation before delivering to Claude |
 | `ROUTER_STATE_DIR` | `~/.claude/channels/telegram-router` | Router state directory (config.json, sessions, mailbox) |
 | `RUST_LOG` | `hdcd_telegram=info` | Log level filter ([`tracing-subscriber`](https://docs.rs/tracing-subscriber) format) |

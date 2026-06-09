@@ -191,8 +191,8 @@ async fn run_standalone_mode() -> Result<()> {
     std::fs::create_dir_all(&inbox_dir)?;
 
     // Check whisper/ffmpeg availability for voice transcription.
-    let transcribe_support = transcribe::check_transcribe_support();
     let transcribe_config = transcribe::TranscribeConfig::from_env();
+    let transcribe_support = transcribe::check_transcribe_support(&transcribe_config);
     if transcribe_support.available {
         info!(model = %transcribe_config.model, language = ?transcribe_config.language, echo = transcribe_config.echo_transcript, "transcription config");
     }
