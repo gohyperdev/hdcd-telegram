@@ -376,6 +376,33 @@ mod tests {
     }
 
     #[test]
+    fn check_resolves_absolute_path_for_existing_executable() {
+        let _guard = ENV_LOCK.lock().unwrap();
+        clear_bin_env();
+        // Point both binaries at a known-existing executable so the support
+        // check resolves a concrete path (this is the path main.rs pins the
+        // invocation to, so check-and-exec use the same binary).
+        let real = if Path::new("/bin/sh").exists() {
+            "/bin/sh"
+        } else {
+            "sh"
+        };
+        std::env::set_var("WHISPER_BIN", real);
+        std::env::set_var("FFMPEG_BIN", real);
+        let cfg = TranscribeConfig::from_env();
+        let support = check_transcribe_support(&cfg);
+        assert!(support.available);
+        // The resolved path must be a real, executable file on disk.
+        assert!(is_executable_file(Path::new(
+            support.whisper_path.as_deref().unwrap()
+        )));
+        assert!(is_executable_file(Path::new(
+            support.ffmpeg_path.as_deref().unwrap()
+        )));
+        clear_bin_env();
+    }
+
+    #[test]
     fn bin_value_is_trimmed() {
         let _guard = ENV_LOCK.lock().unwrap();
         clear_bin_env();
