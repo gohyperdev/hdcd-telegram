@@ -1,7 +1,14 @@
 # Telegram adapter: functional analysis and migration acceptance criteria
 
 - Status: proposed
-- Module ID: M7 Telegram compatibility adapter
+- Technical workstream: CH-TG (Telegram compatibility adapter)
+- Functional owner: Agis (Agent communications and platform agents)
+- Operational delivery: Agda; contract ratification: Calluna and Agoga
+
+`CH-TG` is a technical-workstream identifier, not a platform module number.
+Canonical `M1`–`M9` identifiers remain reserved by
+`hyperdev-infra/docs/TEAM-RULES.md`; agent communications have no separate
+canonical `M<n>` identifier.
 - System contract authority: [HyperDev unified channels contracts](https://github.com/gohyperdev/hyperdev-platform/blob/main/docs/architecture/unified-channels-contracts-and-delivery-plan.md)
 - Runtime dependency: `hyperdev-channels` host runtime and Claude Code bridge
 
@@ -81,7 +88,7 @@ type TelegramDeliveryCommand = {
 };
 ```
 
-The adapter accepts only an M4-issued route reference. A model, local worker or
+The adapter accepts only a CH-EDGE-issued route reference. A model, local worker or
 Telegram user cannot supply a raw `chat_id` as an authoritative delivery target.
 
 ## 4. Functional analysis
@@ -137,7 +144,7 @@ implicit loss of functionality.
 
 - C4-C6 platform contracts are merged and fixture-backed.
 - Telegram ChannelInstance schema, secret reference and access-policy ownership
-  are implemented by the platform module.
+  are implemented by the platform workstream.
 - Feature-parity scope for Agda and Calluna is signed off.
 - A test bot is available for integration testing; a production cutover owner
   and rollback procedure are named.
@@ -161,8 +168,8 @@ implicit loss of functionality.
 | PR | Scope | Dependency | Acceptance |
 | --- | --- | --- | --- |
 | T1 | Telegram adapter contract fixtures and parity matrix | C4-C6 | mappings and errors are deterministic, no provider secret in fixture output |
-| T2 | Compatibility bridge integration | M5/M6 | one generic bridge can consume Telegram envelopes through test mailbox IPC |
-| T3 | Platform adapter ingress/outbound | M4 | token lease, offset, dedupe and route-bound delivery pass integration tests |
+| T2 | Compatibility bridge integration | CH-HOST/CH-MCP | one generic bridge can consume Telegram envelopes through test mailbox IPC |
+| T3 | Platform adapter ingress/outbound | CH-EDGE | token lease, offset, dedupe and route-bound delivery pass integration tests |
 | T4 | Agda pilot | T1-T3 | test bot then controlled production cutover with rollback evidence |
 | T5 | Calluna pilot | T4 | same criteria on a second agent without cross-agent state leakage |
 
