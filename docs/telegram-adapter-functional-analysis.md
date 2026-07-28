@@ -10,6 +10,7 @@ Canonical `M1`–`M9` identifiers remain reserved by
 `hyperdev-infra/docs/TEAM-RULES.md`; agent communications have no separate
 canonical `M<n>` identifier.
 - System contract authority: [HyperDev unified channels contracts](https://github.com/gohyperdev/hyperdev-platform/blob/main/docs/architecture/unified-channels-contracts-and-delivery-plan.md)
+- Decision record: [ADR-076](https://github.com/gohyperdev/hyperdev-platform/blob/main/docs/adr/ADR-076-unified-channels-edge.md)
 - Runtime dependency: `hyperdev-channels` host runtime and Claude Code bridge
 
 ## 1. Purpose and non-goals
